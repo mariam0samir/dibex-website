@@ -48,18 +48,18 @@ export default function Robot({ lines = [], label = '' }) {
           <radialGradient id="rb-ball" cx=".35" cy=".3" r=".8"><stop offset="0" stopColor="#d670cf" /><stop offset=".45" stopColor="#9b1694" /><stop offset="1" stopColor="#5f0b5a" /></radialGradient>
         </defs>
         {/* أقواس الكود */}
-        <g className="rb-br" fill="none" stroke="#2b3035" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round">
+        <g className="rb-br" fill="none" stroke="#d9c7e0" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round">
           <path className="l" d="M62 150 L28 186 L62 222" /><path className="r" d="M338 150 L372 186 L338 222" />
         </g>
         {/* الإريال */}
-        <g className="rb-ant"><rect x="194" y="28" width="12" height="48" rx="5" fill="#2b3035" /><circle cx="200" cy="26" r="20" fill="url(#rb-ball)" /></g>
+        <g className="rb-ant"><rect x="194" y="28" width="12" height="48" rx="5" fill="#cfc4d6" /><circle cx="200" cy="26" r="20" fill="url(#rb-ball)" /></g>
         {/* السماعات */}
         <rect x="88" y="128" width="40" height="104" rx="20" fill="url(#rb-p)" />
         <rect x="272" y="128" width="40" height="104" rx="20" fill="url(#rb-p)" />
         {/* الراس + ذيل بالونة الكلام */}
         <rect x="106" y="62" width="188" height="130" rx="60" fill="url(#rb-p)" />
         <path d="M150 300 L140 342 L198 300 Z" fill="#23282d" />
-        <rect x="110" y="78" width="180" height="228" rx="56" fill="#23282d" />
+        <rect x="110" y="78" width="180" height="228" rx="56" fill="#23282d" stroke="rgba(255,255,255,.14)" strokeWidth="3" />
         <rect x="132" y="98" width="136" height="186" rx="40" fill="#fff" />
         {/* الوش */}
         <g transform={`translate(${eye.x.toFixed(2)} ${eye.y.toFixed(2)})`}>
