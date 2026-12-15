@@ -2,8 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Robot from './Robot'
 import { ART } from './Art'
 import { Cursor, Magnetic, Tilt, useScrollProgress, reduced } from './Fx'
-import { CONFIG, SERVICES, T } from './content'
+import { CONFIG, SERVICES, T, WORK } from './content'
 
+const SOCIALS = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['tiktok', 'TikTok'], ['linkedin', 'LinkedIn'], ['behance', 'Behance']]
 const SHORT = { web: 'Web', mkt: 'Marketing', social: 'Social', brand: 'Branding', ux: 'UI/UX', seo: 'SEO', content: 'Content', ads: 'Ads' }
 const waLink = (text) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`
 
@@ -223,6 +224,34 @@ function Morph({ t }) {
   )
 }
 
+/* ── شغلنا: المشاريع الحقيقية على Vercel ── */
+function Work({ t, lang }) {
+  return (
+    <section className="sec work" id="work" data-live>
+      <div className="wrap">
+        <div className="sec-head" data-rv><p className="kicker">{t.workK}</p><h2>{t.workT}</h2><p className="muted">{t.workP}</p></div>
+        <div className="work-grid">
+          {WORK.map((w, i) => (
+            <Tilt key={w.k} className={`wk${w.big ? ' big' : ''}`} max={5} data-rv style={{ '--d': `${(i % 2) * 120}ms` }}>
+              <a href={w.url} target="_blank" rel="noopener noreferrer" className="wk-link" aria-label={`${w.name} — ${t.visit}`}>
+                <div className="wk-frame">
+                  <div className="wk-bar"><i /><i /><i /><span dir="ltr">{w.url.replace('https://', '')}</span></div>
+                  <div className="wk-shot"><img src={w.img} alt={`${w.name} — ${w.type[lang]}`} loading="lazy" width="1000" height="433" /></div>
+                </div>
+                <div className="wk-info">
+                  <div className="wk-top"><h3 dir="ltr">{w.name}</h3><span className="wk-type">{w.type[lang]}</span></div>
+                  <p>{w.p[lang]}</p>
+                  <div className="wk-foot"><ul className="wk-tags" dir="ltr">{w.tags.map((g) => <li key={g}>{g}</li>)}</ul><span className="wk-go">{t.visit} <b aria-hidden="true">↗</b></span></div>
+                </div>
+              </a>
+            </Tilt>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Partner({ t }) {
   return (
     <section className="sec why" data-live>
@@ -262,7 +291,7 @@ function Chat({ t, lang }) {
     if (CONFIG.whatsapp) open(waLink(text), '_blank', 'noopener')
     else if (CONFIG.email) location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent('DIBEX — ' + (f.service || 'New project'))}&body=${encodeURIComponent(text)}`
   }
-  const socials = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['linkedin', 'LinkedIn'], ['behance', 'Behance']].filter(([k]) => CONFIG[k])
+  const socials = SOCIALS.filter(([k]) => CONFIG[k])
   return (
     <section className="sec contact" id="contact">
       <div className="wrap contact-in">
@@ -317,6 +346,10 @@ function Footer({ t }) {
       <div className="wrap">
         <p className="ft-slogan" dir="ltr">Let’s Build. Let’s Grow. Let’s Succeed.</p>
         <nav aria-label="Footer">{t.nav.map(([id, l]) => <a key={id} href={`#${id}`}>{l}</a>)}</nav>
+        <div className="ft-soc">
+          {CONFIG.whatsapp && <a href={waLink('')} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
+          {SOCIALS.filter(([k]) => CONFIG[k]).map(([k, n]) => <a key={k} href={CONFIG[k]} target="_blank" rel="noopener noreferrer">{n}</a>)}
+        </div>
       </div>
       <div className="ft-giant" aria-hidden="true" dir="ltr">DIBE<em>X</em></div>
       <div className="wrap ft-bot"><small>© {new Date().getFullYear()} DIBEX — {t.rights}</small></div>
@@ -337,6 +370,7 @@ export default function App() {
         <Hero t={t} lang={lang} />
         <Marquee t={t} />
         <Services t={t} lang={lang} />
+        <Work t={t} lang={lang} />
         <Story t={t} lang={lang} />
         <Morph t={t} />
         <Partner t={t} />

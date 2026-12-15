@@ -1,14 +1,47 @@
 // كل كلام الموقع هنا — عربي وإنجليزي
 // بيانات التواصل: اكتبيها في config هنا وهتظهر في الموقع لوحدها (اللي فاضي مش بيظهر)
 export const CONFIG = {
-  whatsapp: '', // مثال: 201012345678 (بالصيغة الدولية من غير +)
-  phone: '', // مثال: 01012345678
+  whatsapp: '201221267156', // بالصيغة الدولية من غير +
+  phone: '01221267156',
   email: '', // مثال: hello@dibex.com
-  facebook: '',
+  facebook: 'https://www.facebook.com/profile.php?id=61593507398834',
+  tiktok: 'https://www.tiktok.com/@futureflow_agency',
   instagram: '',
   linkedin: '',
   behance: '',
 }
+
+// المشاريع اللي بتظهر في «شغلنا» — لو عايزة تخفي مشروع امسحي السطر بتاعه
+export const WORK = [
+  { k: 'mastertools', name: 'MASTER TOOLS', url: 'https://mastertools-topaz.vercel.app', img: '/img/work/mastertools.webp', big: true,
+    type: { ar: 'متجر إلكتروني', en: 'E-commerce' },
+    p: { ar: 'متجر أدوات تثبيت بالعربي والإنجليزي: سلة ودفع عند الاستلام، لوحة تحكم كاملة للمنتجات والطلبات والعروض، وSEO.', en: 'Bilingual tools store: cart and cash on delivery, a full admin for products, orders and offers, plus SEO.' },
+    tags: ['React', 'Supabase', 'Admin', 'SEO'] },
+  { k: 'riqueza', name: 'RIQUEZA', url: 'https://riqueza-e.vercel.app', img: '/img/work/riqueza.webp', big: true,
+    type: { ar: 'موقع شركة', en: 'Corporate website' },
+    p: { ar: 'موقع شركة استشارات مالية: خدمات، فريق، مكتبة معرفة، وحجز استشارة.', en: 'Financial consultancy website: services, team, knowledge library and consultation booking.' },
+    tags: ['React', 'Corporate', 'Forms'] },
+  { k: 'nesyan', name: 'NESYAN', url: 'https://nesyan-n.vercel.app', img: '/img/work/nesyan.webp',
+    type: { ar: 'متجر عطور', en: 'Perfume store' },
+    p: { ar: 'متجر عطور فاخر بهوية هادية: تصنيفات، مفضلة، وطلب على واتساب.', en: 'A luxury perfume store with a calm identity: collections, wishlist and WhatsApp ordering.' },
+    tags: ['E-commerce', 'Branding'] },
+  { k: 'novida', name: 'Novida', url: 'https://novida.vercel.app', img: '/img/work/novida.webp',
+    type: { ar: 'موقع شركة استثمار', en: 'Investment company' },
+    p: { ar: 'موقع شركة استثمار وتكنولوجيا: قطاعات، مشروعات، علاقات مستثمرين، ولوحة تحكم.', en: 'Investment & technology company site: sectors, projects, investor relations and an admin dashboard.' },
+    tags: ['React', 'Admin', 'Supabase'] },
+  { k: 'eshop', name: 'ESHOP', url: 'https://eshop-ebon-five.vercel.app', img: '/img/work/eshop.webp',
+    type: { ar: 'متجر إلكترونيات', en: 'Electronics store' },
+    p: { ar: 'متجر إلكترونيات بتصميم عصري ووضع ليلي وسلة مشتريات.', en: 'A modern electronics store with dark mode and a shopping cart.' },
+    tags: ['React', 'UI'] },
+  { k: 'coffee', name: 'Coffee Cafe', url: 'https://coffe-navy-three.vercel.app', img: '/img/work/coffee.webp',
+    type: { ar: 'Landing Page', en: 'Landing page' },
+    p: { ar: 'صفحة هبوط لكافيه بصور وألوان دافية وطلب أونلاين.', en: 'A warm landing page for a café with online ordering.' },
+    tags: ['Landing', 'UI'] },
+  { k: 'movies', name: 'Movies', url: 'https://movie-virid-two.vercel.app', img: '/img/work/movies.webp',
+    type: { ar: 'تطبيق ويب', en: 'Web app' },
+    p: { ar: 'تطبيق أفلام: بحث، تفاصيل، ومفضلة.', en: 'A movies app: search, details and favourites.' },
+    tags: ['React', 'API'] },
+]
 
 export const SERVICES = [
   { k: 'web', en: 'Web Development & Design', ar: 'تصميم وتطوير المواقع',
@@ -39,7 +72,8 @@ export const SERVICES = [
 
 export const T = {
   ar: {
-    nav: [['services', 'خدماتنا'], ['website', 'موقعك الخاص'], ['process', 'إزاي بنشتغل'], ['contact', 'تواصل معنا']],
+    nav: [['services', 'خدماتنا'], ['work', 'شغلنا'], ['process', 'إزاي بنشتغل'], ['contact', 'تواصل معنا']],
+    workK: 'شغلنا', workT: 'مواقع اتبنت وشغالة دلوقتي', workP: 'دوس على أي مشروع وشوفه بنفسك — كلها مواقع حقيقية أونلاين.', workAll: 'الكل', visit: 'زور الموقع',
     cta: 'ابدأ مشروعك',
     heroKicker: 'DIBEX — حلول رقمية متكاملة',
     heroTitle: ['مش مجرد خدمات ديجيتال،', 'إحنا شريكك في رحلة', 'النجاح والنمو.'],
@@ -101,7 +135,8 @@ export const T = {
     servicesBento: 'كل اللي محتاجه علشان براندك يكبر — في مكان واحد.',
   },
   en: {
-    nav: [['services', 'Services'], ['website', 'Your website'], ['process', 'How we work'], ['contact', 'Contact']],
+    nav: [['services', 'Services'], ['work', 'Our work'], ['process', 'How we work'], ['contact', 'Contact']],
+    workK: 'Our work', workT: 'Websites built and live right now', workP: 'Open any project and see it for yourself — all real, live sites.', workAll: 'All', visit: 'Visit site',
     cta: 'Start your project',
     heroKicker: 'DIBEX — complete digital solutions',
     heroTitle: ['Not just digital services —', 'we’re your partner on the road', 'to success and growth.'],
